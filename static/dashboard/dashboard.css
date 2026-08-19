@@ -1,0 +1,92 @@
+:root {
+  --navy: #1F3864;
+  --accent: #2E75B6;
+  --wood: #B08252;
+  --green: #2E9E6B;
+}
+
+body {
+  background: #F4F6F9;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.navbar-brand-dark {
+  background-color: var(--navy);
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  height: 100%;
+}
+
+.kpi-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.bg-navy { background-color: var(--navy); }
+.bg-accent { background-color: var(--accent); }
+.bg-wood { background-color: var(--wood); }
+.bg-green { background-color: var(--green); }
+
+.kpi-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #222;
+  line-height: 1.1;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+.chart-card {
+  background: white;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  height: 100%;
+}
+
+.chart-title {
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.anomaly-banner {
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.anomaly-banner.level-hausse {
+  background: #E8F7EF;
+  color: #1D7A48;
+  border: 1px solid #B7E4C7;
+}
+.anomaly-banner.level-baisse {
+  background: #FDEDEC;
+  color: #A93226;
+  border: 1px solid #F5B7B1;
+}
+.anomaly-banner.level-stable {
+  background: #EEF2F7;
+  color: #445;
+  border: 1px solid #D6DCE5;
+}

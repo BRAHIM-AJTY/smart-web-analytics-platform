@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Atelier Amal</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Atelier Amal</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-small text-white text-center">
+  <div class="container py-4">
+    <h1 class="fw-bold">Contactez-nous</h1>
+  </div>
+</header>
+
+<section class="container py-5" style="max-width:600px;">
+  <form>
+    <div class="mb-3">
+      <label class="form-label">Nom</label>
+      <input type="text" class="form-control" placeholder="Votre nom">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" placeholder="vous@exemple.com">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Message</label>
+      <textarea class="form-control" rows="4" placeholder="Décrivez votre projet"></textarea>
+    </div>
+    <button type="button" class="btn btn-brand">Envoyer</button>
+  </form>
+  <p class="text-muted mt-4 small">
+    Formulaire de démonstration — non fonctionnel (page utilisée uniquement
+    pour tester le tracking de la page /contact).
+  </p>
+</section>
+
+<footer class="text-center py-4">
+  <p class="mb-0">&copy; 2026 Atelier Amal — Ceci est un site de démonstration pour Smart Web Analytics Platform.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script
+  src="http://127.0.0.1:8000/static/tracker/tracker.js"
+  data-tracking-key="504c641a-c4e9-4eb1-83ed-8372e97bf587">
+</script>
+
+</body>
+</html>

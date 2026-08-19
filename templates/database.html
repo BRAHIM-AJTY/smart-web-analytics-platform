@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base de données — Smart Web Analytics</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/dashboard/dashboard.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-brand-dark">
+  <div class="container-fluid px-4">
+    <span class="navbar-brand fw-bold"><i class="fa-solid fa-chart-line me-2"></i>Smart Web Analytics</span>
+    <div class="d-flex align-items-center gap-3">
+      <a href="/dashboard/" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-chart-column me-1"></i>Dashboard</a>
+      <span class="text-white-50 small d-none d-md-inline">{{ user.username }}</span>
+      <form method="post" action="/logout/" class="d-inline m-0 p-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-4 py-4">
+
+  <h4 class="mb-4" style="color:#1F3864;">
+    <i class="fa-solid fa-database me-2"></i>Contenu de la base de données
+  </h4>
+
+  <!-- Compteurs -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-navy"><i class="fa-solid fa-globe"></i></div>
+        <div>
+          <div class="kpi-value">{{ counts.websites }}</div>
+          <div class="kpi-label">Sites suivis</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-accent"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <div class="kpi-value">{{ counts.visitors }}</div>
+          <div class="kpi-label">Visiteurs enregistrés</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-wood"><i class="fa-solid fa-file-lines"></i></div>
+        <div>
+          <div class="kpi-value">{{ counts.page_visits }}</div>
+          <div class="kpi-label">Pages vues enregistrées</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-green"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div>
+          <div class="kpi-value">{{ counts.traffic_alerts }}</div>
+          <div class="kpi-label">Alertes détectées</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Websites -->
+  <div class="chart-card mb-4">
+    <h6 class="chart-title"><i class="fa-solid fa-globe me-2"></i>Sites suivis (table Website)</h6>
+    <div class="table-responsive">
+      <table class="table table-striped table-sm align-middle">
+        <thead><tr><th>ID</th><th>Nom</th><th>Domaine</th><th>Clé de tracking</th><th>Créé le</th></tr></thead>
+        <tbody>
+          {% for w in websites %}
+          <tr>
+            <td>{{ w.id }}</td>
+            <td>{{ w.name }}</td>
+            <td>{{ w.domain }}</td>
+            <td><code class="small">{{ w.tracking_key }}</code></td>
+            <td>{{ w.created_at|date:"d/m/Y H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-muted">Aucun site suivi pour le moment.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Visitors -->
+  <div class="chart-card mb-4">
+    <h6 class="chart-title"><i class="fa-solid fa-users me-2"></i>Derniers visiteurs (table Visitor — 50 plus récents)</h6>
+    <div class="table-responsive" style="max-height:320px; overflow-y:auto;">
+      <table class="table table-striped table-sm align-middle">
+        <thead><tr><th>ID</th><th>Site</th><th>IP</th><th>Navigateur</th><th>Appareil</th><th>Pays</th><th>Date de visite</th></tr></thead>
+        <tbody>
+          {% for v in visitors %}
+          <tr>
+            <td>{{ v.id }}</td>
+            <td>{{ v.website.name }}</td>
+            <td>{{ v.ip }}</td>
+            <td>{{ v.browser }}</td>
+            <td>{{ v.device }}</td>
+            <td>{{ v.country }}</td>
+            <td>{{ v.visit_time|date:"d/m/Y H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="text-muted">Aucun visiteur enregistré pour le moment.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Page visits -->
+  <div class="chart-card mb-4">
+    <h6 class="chart-title"><i class="fa-solid fa-file-lines me-2"></i>Dernières pages vues (table PageVisit — 50 plus récentes)</h6>
+    <div class="table-responsive" style="max-height:320px; overflow-y:auto;">
+      <table class="table table-striped table-sm align-middle">
+        <thead><tr><th>ID</th><th>Site</th><th>Visiteur</th><th>Page</th><th>Durée (s)</th></tr></thead>
+        <tbody>
+          {% for pv in page_visits %}
+          <tr>
+            <td>{{ pv.id }}</td>
+            <td>{{ pv.visitor.website.name }}</td>
+            <td>#{{ pv.visitor.id }}</td>
+            <td>{{ pv.page }}</td>
+            <td>{{ pv.duration }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-muted">Aucune page vue enregistrée pour le moment.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Traffic alerts -->
+  <div class="chart-card mb-4">
+    <h6 class="chart-title"><i class="fa-solid fa-triangle-exclamation me-2"></i>Alertes de trafic (table TrafficAlert)</h6>
+    <div class="table-responsive">
+      <table class="table table-striped table-sm align-middle">
+        <thead><tr><th>ID</th><th>Site</th><th>Date</th><th>Variation</th><th>Message</th></tr></thead>
+        <tbody>
+          {% for a in traffic_alerts %}
+          <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.website.name }}</td>
+            <td>{{ a.date|date:"d/m/Y" }}</td>
+            <td>{{ a.variation_pct }}%</td>
+            <td>{{ a.message }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-muted">Aucune alerte détectée pour le moment.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

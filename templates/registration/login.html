@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Smart Web Analytics</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    background: linear-gradient(135deg, #1F3864, #2E75B6);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .login-card {
+    max-width: 380px;
+    margin: auto;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+  .brand {
+    color: #1F3864;
+    font-weight: 700;
+  }
+  .btn-brand {
+    background-color: #1F3864;
+    border: none;
+  }
+  .btn-brand:hover {
+    background-color: #16294a;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card login-card p-4">
+    <div class="card-body">
+      <h4 class="brand text-center mb-1">Smart Web Analytics</h4>
+      <p class="text-muted text-center mb-4">Connexion administrateur</p>
+
+      {% if form.errors %}
+        <div class="alert alert-danger py-2">Identifiants incorrects. Réessayez.</div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Nom d'utilisateur</label>
+          <input type="text" name="username" class="form-control" required autofocus>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mot de passe</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-brand text-white w-100">Se connecter</button>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

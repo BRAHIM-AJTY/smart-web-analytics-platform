@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Smart Web Analytics</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/dashboard/dashboard.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-brand-dark">
+  <div class="container-fluid px-4">
+    <span class="navbar-brand fw-bold"><i class="fa-solid fa-chart-line me-2"></i>Smart Web Analytics</span>
+    <div class="d-flex align-items-center gap-3">
+      <a href="/database/" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-database me-1"></i>Base de données</a>
+      <select id="website-select" class="form-select form-select-sm" style="width:auto;">
+        {% for site in websites %}
+          <option value="{{ site.id }}">{{ site.name }} ({{ site.domain }})</option>
+        {% endfor %}
+      </select>
+      <select id="period-select" class="form-select form-select-sm" style="width:auto;">
+        <option value="7">7 derniers jours</option>
+        <option value="30" selected>30 derniers jours</option>
+        <option value="90">90 derniers jours</option>
+      </select>
+      <span class="text-white-50 small d-none d-md-inline">{{ user.username }}</span>
+      <form method="post" action="/logout/" class="d-inline m-0 p-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid px-4 py-4">
+
+  {% if not websites %}
+  <div class="alert alert-warning">
+    Aucun site suivi pour le moment. Créez un <code>Website</code> (via l'admin ou le shell Django) puis intégrez
+    <code>tracker.js</code> sur ce site pour commencer à collecter des données.
+  </div>
+  {% else %}
+
+  <!-- Semaine 3 : bannière d'alerte de trafic (détection Pandas) -->
+  <div id="anomaly-banner" class="anomaly-banner d-none mb-4">
+    <i class="fa-solid fa-circle-info me-2"></i>
+    <span id="anomaly-message"></span>
+  </div>
+
+  <!-- KPIs -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-navy"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <div class="kpi-value" id="kpi-visitors">—</div>
+          <div class="kpi-label">Visiteurs</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-accent"><i class="fa-solid fa-file-lines"></i></div>
+        <div>
+          <div class="kpi-value" id="kpi-pageviews">—</div>
+          <div class="kpi-label">Pages vues</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-wood"><i class="fa-solid fa-clock"></i></div>
+        <div>
+          <div class="kpi-value" id="kpi-duration">—</div>
+          <div class="kpi-label">Temps moyen / page</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="kpi-card">
+        <div class="kpi-icon bg-green"><i class="fa-solid fa-mobile-screen"></i></div>
+        <div>
+          <div class="kpi-value"><span id="kpi-mobile">—</span>% <i class="fa-solid fa-mobile-screen fa-xs"></i> / <span id="kpi-desktop">—</span>% <i class="fa-solid fa-desktop fa-xs"></i></div>
+          <div class="kpi-label">Mobile / Desktop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-7">
+      <div class="chart-card">
+        <h6 class="chart-title">Visites par jour</h6>
+        <canvas id="chart-visits-per-day" height="110"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="chart-card">
+        <h6 class="chart-title">Répartition par appareil</h6>
+        <canvas id="chart-devices" height="110"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <h6 class="chart-title">Répartition par navigateur</h6>
+        <canvas id="chart-browsers" height="140"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <h6 class="chart-title">Pages les plus visitées</h6>
+        <canvas id="chart-top-pages" height="140"></canvas>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<script src="/static/dashboard/dashboard.js"></script>
+</body>
+</html>
